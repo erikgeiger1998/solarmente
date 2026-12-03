@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solarmente · Solar tracking for Huawei inverters</title>
+<meta name="description" content="Live solar power, battery, grid and your balance for Huawei inverters. Widgets, lock screen, Romanian, Hungarian and English.">
+<meta name="theme-color" content="#0b0a1c">
+<meta property="og:title" content="Solarmente · Solar tracking for Huawei inverters">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://erikgeiger1998.github.io/solarmente/img/social.png">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/touch.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#main"><img src="img/icon.png" alt="" width="34" height="34"><span>solarmente</span></a>
+  <nav>
+    <a href="#day" data-i18n="nav_day">Live day</a>
+    <a href="#screens" data-i18n="nav_screens">Screens</a>
+    <a href="#features" data-i18n="nav_features">Features</a>
+    <a href="#faq" data-i18n="nav_faq">Questions</a>
+  </nav>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="ro">RO</button>
+    <button type="button" data-lang="hu">HU</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="sun" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="hero-copy">
+    <p class="kicker" data-i18n="kicker">Solar tracking for Huawei inverters</p>
+    <h1><span data-i18n="h1a">Your roof,</span> <em data-i18n="h1b">live.</em></h1>
+    <p class="lead" data-i18n="lead">What the panels make, how full the battery is, and what the grid costs or earns you today. One glance.</p>
+    <p class="actions">
+      <a class="button" href="#day" data-i18n="cta_day">Run a day at home</a>
+      <a class="button quiet" href="#screens" data-i18n="cta_screens">See the app</a>
+    </p>
+    <p class="note" data-i18n="soon">Not in the app stores yet.</p>
+  </div>
+  <div class="hero-phone">
+    <div class="phone tilt"><img data-shot="live" src="img/en_live.webp" alt="Solarmente live screen" width="600" height="1304"></div>
+    <div class="chip c1"><b data-num="6.42" data-unit=" kW">6.42 kW</b><span data-i18n="solar">Solar</span></div>
+    <div class="chip c2"><b>68%</b><span data-i18n="battery">Battery</span></div>
+    <div class="chip c3"><b class="gain" data-num="4.79" data-sign="+" data-unit=" RON">+4.79 RON</b><span data-i18n="balance">Grid balance</span></div>
+  </div>
+</section>
+
+<section id="day" class="block">
+  <h2 data-i18n="day_h">A day at your house</h2>
+  <p class="sub" data-i18n="day_sub">Drag the sun. Watch where every kilowatt goes. Made-up numbers, same picture as in the app.</p>
+
+  <div class="stage" id="stage">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="orb" id="orb" aria-hidden="true"></div>
+    <div class="clock"><span id="clock">12:00</span><small id="mood"></small></div>
+    <div class="pill" id="pill"></div>
+    <div class="scene">
+      <img src="img/house.webp" width="1200" height="880" alt="A house with solar panels, an inverter, a battery and the power grid">
+      <svg id="cables" viewBox="0 0 1200 880" aria-hidden="true"></svg>
+      <span class="tag" id="tag-bat" data-i18n="battery">Battery</span>
+      <span class="tag side" id="tag-inv">Inverter</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button type="button" id="play" class="play" aria-pressed="false"><span></span></button>
+    <input type="range" id="time" min="0" max="1439" step="5" value="720" aria-label="Time of day">
+    <div class="seg" role="group" id="weather">
+      <button type="button" data-w="1" aria-pressed="true" data-i18n="sunny">Sunny</button>
+      <button type="button" data-w="0.38" aria-pressed="false" data-i18n="cloudy">Cloudy</button>
+    </div>
+  </div>
+
+  <div class="readouts">
+    <div class="card sun-card"><span data-i18n="solar">Solar</span><b id="r-solar"></b></div>
+    <div class="card home-card"><span data-i18n="home">Home</span><b id="r-home"></b></div>
+    <div class="card bat-card"><span data-i18n="battery">Battery</span><b id="r-bat"></b><small id="r-batkwh"></small><div class="meter"><i id="r-meter"></i></div></div>
+    <div class="card" id="grid-card"><span data-i18n="grid">Grid</span><b id="r-grid"></b><small id="r-gridtext"></small></div>
+  </div>
+
+  <div class="ledger">
+    <div class="chart">
+      <div class="legend"><span class="k-solar" data-i18n="produced">Produced</span><span class="k-home" data-i18n="consumed">Consumed</span></div>
+      <svg id="chart" viewBox="0 0 960 220" preserveAspectRatio="none" role="img" aria-label="Production and consumption over the day"></svg>
+      <div class="axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+    </div>
+    <div class="money">
+      <span data-i18n="so_far">Grid balance so far</span>
+      <b id="r-money"></b>
+      <small id="r-moneysplit"></small>
+      <label><span data-i18n="buy">Buy, RON/kWh</span><input id="buy" type="number" min="0" step="0.05" value="1.30" inputmode="decimal"></label>
+      <label><span data-i18n="sell">Sell, RON/kWh</span><input id="sell" type="number" min="0" step="0.05" value="0.70" inputmode="decimal"></label>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="block">
+  <h2 data-i18n="screens_h">The app</h2>
+  <p class="sub" data-i18n="screens_sub">Invented readings, real screens.</p>
+  <div class="gallery" tabindex="0">
+    <figure><div class="phone"><img data-shot="live" src="img/en_live.webp" alt="" width="600" height="1304" loading="lazy"></div><figcaption><b data-i18n="s1">Live</b><span data-i18n="s1t">Solar, home, grid and battery, with the flow drawn on your house.</span></figcaption></figure>
+    <figure><div class="phone"><img data-shot="balance" src="img/en_balance.webp" alt="" width="600" height="1304" loading="lazy"></div><figcaption><b data-i18n="s2">Battery and today</b><span data-i18n="s2t">Energy left in kWh, today's balance and your own use.</span></figcaption></figure>
+    <figure><div class="phone"><img data-shot="day" src="img/en_day.webp" alt="" width="600" height="1304" loading="lazy"></div><figcaption><b data-i18n="s3">Hour by hour</b><span data-i18n="s3t">Production against consumption through the day.</span></figcaption></figure>
+    <figure><div class="phone"><img data-shot="month" src="img/en_month.webp" alt="" width="600" height="1304" loading="lazy"></div><figcaption><b data-i18n="s4">The whole month</b><span data-i18n="s4t">Every day from 1 to 31, and what it added up to.</span></figcaption></figure>
+  </div>
+</section>
+
+<section id="features" class="block">
+  <h2 data-i18n="features_h">Made to be glanced at</h2>
+  <div class="bento">
+    <article class="wide lock">
+      <h3 data-i18n="f_lock">On the lock screen</h3>
+      <p data-i18n="f_lock_t">Switch it on in Settings and the live values stay in sight.</p>
+      <div class="activity" aria-hidden="true">
+        <div><span data-i18n="solar">Solar</span><b data-num="6.42" data-unit=" kW">6.42 kW</b></div>
+        <div class="flow"><i></i><i></i><i></i></div>
+        <div><span data-i18n="home">Home</span><b data-num="1.37" data-unit=" kW">1.37 kW</b></div>
+        <div><span data-i18n="battery">Battery</span><b class="mint">68%</b></div>
+      </div>
+    </article>
+    <article>
+      <h3 data-i18n="f_widgets">Four widgets</h3>
+      <p data-i18n="f_widgets_t">Power flow, battery, grid balance and today, on your home screen.</p>
+      <div class="widgets" aria-hidden="true">
+        <div class="w ring"><b>68%</b></div>
+        <div class="w"><small data-i18n="balance">Grid balance</small><b class="gain" data-num="4.79" data-sign="+">+4.79</b></div>
+      </div>
+    </article>
+    <article>
+      <h3 data-i18n="f_money">Your prices, your balance</h3>
+      <p data-i18n="f_money_t">RON, EUR or HUF with separate buy and sell price. Green when you earn, red when you pay.</p>
+      <p class="big" aria-hidden="true"><b class="gain">+244</b> <b class="loss">−18</b></p>
+    </article>
+    <article>
+      <h3 data-i18n="f_accounts">Several accounts</h3>
+      <p data-i18n="f_accounts_t">Your house, your parents' house, the shed: one tap between them.</p>
+    </article>
+    <article>
+      <h3 data-i18n="f_lang">Three languages</h3>
+      <p data-i18n="f_lang_t">Română, magyar, English.</p>
+    </article>
+    <article class="wide">
+      <h3 data-i18n="f_private">Nothing collected</h3>
+      <p data-i18n="f_private_t">No ads, no tracking, no analytics. Your password stays encrypted on your phone and goes only to FusionSolar.</p>
+      <p><a href="privacy.html" data-i18n="privacy">Privacy policy</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="block steps">
+  <h2 data-i18n="start_h">Three steps</h2>
+  <ol>
+    <li><b data-i18n="st1">Sign in</b><span data-i18n="st1t">With your existing FusionSolar account.</span></li>
+    <li><b data-i18n="st2">Pick your plant</b><span data-i18n="st2t">Set what you pay and what you get per kWh.</span></li>
+    <li><b data-i18n="st3">Glance</b><span data-i18n="st3t">In the app, in a widget or on the lock screen.</span></li>
+  </ol>
+</section>
+
+<section id="faq" class="block faq">
+  <h2 data-i18n="faq_h">Questions</h2>
+  <details><summary data-i18n="q1">Which systems does it work with?</summary><p data-i18n="a1">Huawei solar inverters that report to a FusionSolar account. A battery and a power sensor add the matching values.</p></details>
+  <details><summary data-i18n="q2">Is this the official app?</summary><p data-i18n="a2">No. Solarmente is independent and is not made, endorsed or supported by Huawei.</p></details>
+  <details><summary data-i18n="q3">Can I download it?</summary><p data-i18n="a3">Not yet: it is not in the App Store or Google Play.</p></details>
+  <details><summary data-i18n="q4">Does it update while closed?</summary><p data-i18n="a4">Phones refresh closed apps when they choose to. For steadier updates you can run your own small live server at home.</p></details>
+  <details><summary data-i18n="q5">What is not supported?</summary><p data-i18n="a5">Accounts that require two-step verification, and installer tasks such as commissioning or changing inverter settings.</p></details>
+  <p class="sub"><span data-i18n="more">Something else?</span> <a href="https://github.com/erikgeiger1998/solarmente/issues" rel="noopener" data-i18n="ask">Ask on GitHub</a></p>
+</section>
+
+</main>
+
+<footer>
+  <img src="img/icon.png" alt="" width="48" height="48">
+  <p>solarmente · GG Production · 2026</p>
+  <p data-i18n="legal">Independent app, not affiliated with Huawei. Huawei and FusionSolar are trademarks of their owner.</p>
+  <p><a href="privacy.html" data-i18n="privacy">Privacy policy</a> · <a href="https://github.com/erikgeiger1998/solarmente" rel="noopener">GitHub</a></p>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="day.js"></script>
+</body>
+</html>
